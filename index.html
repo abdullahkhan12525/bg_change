@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Changer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#222;
+    transition: background 0.5s ease;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:white;
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 30px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#start{
+    background:#28a745;
+    color:white;
+}
+
+#start:hover{
+    background:#218838;
+}
+
+#stop{
+    background:#dc3545;
+    color:white;
+}
+
+#stop:hover{
+    background:#c82333;
+}
+</style>
+</head>
+<body id="bod">
+
+<div class="container">
+    <h1>Background Color Changer</h1>
+
+    <h2 id="code" style="color:white; margin-bottom:20px;">#222222</h2>
+
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</div>
+
+    
+</body>
+
+<script>
+
+
+
+let body = document.getElementById("bod")
+ let start = document.getElementById("start")
+ let stop = document.getElementById("stop")
+ let code = document.getElementById("code")
+ let color
+
+
+
+ function bgColor() {
+     
+     let hex = "0123456789abcdef";
+      color = "#"
+    
+     for (let i = 0; i < 6; i++) {
+        
+         color+= hex[Math.floor((Math.random())*16)]
+     }
+    code.innerHTML=color
+     return color
+
+ }
+
+
+ let timee ;
+
+ start.addEventListener(("click"), ()=>{
+ timee = setInterval(() => {  
+    bgColor() 
+    body.style.backgroundColor=color
+ }, 800);    
+
+ start.setAttribute("disabled",true)
+
+ })
+
+
+
+ stop.addEventListener(("click"),()=>{
+    
+     clearInterval(timee)
+     start.removeAttribute("disabled")
+
+ })
+
+</script>
+
+</body>
+</html>
